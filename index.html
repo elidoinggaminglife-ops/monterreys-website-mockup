@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monterrey’s Mexican Restaurant · Killian Road, Columbia SC</title>
+<meta name="description" content="Monterrey’s Mexican Restaurant on Killian Road in Columbia, SC. Fajitas, ribeye on the grill, 30 combination plates and lunch specials Monday to Saturday. Dine in or carry out. Call (803) 786-7369.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C62839; --red-2:#A11E2E; --ink:#1E1A17; --ink-2:#3A332E; --muted:#6E645B;
+  --cream:#FBF5EC; --sand:#F2E6D3; --tan:#D9B48A; --slate:#4F6475; --green:#2F7A4E; --gold:#E9A23B;
+  --line:#E6D9C5; --r:14px;
+  --script:'Yellowtail','Brush Script MT',cursive;
+  --head:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--cream);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s;white-space:nowrap;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-2)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-light{background:#fff;color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.eyebrow{font-family:var(--head);text-transform:uppercase;letter-spacing:.14em;font-weight:600;font-size:14px;color:var(--red)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(34px,4.4vw,52px);text-transform:uppercase}
+.lead{font-size:18px;color:var(--ink-2);max-width:620px}
+
+/* top strip */
+.strip{background:var(--ink);color:#F3E9DA;font-size:13.5px}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px}
+.strip a{text-decoration:none}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#9A9087;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.status.open .dot{background:#4BC27D;box-shadow:0 0 0 3px rgba(75,194,125,.25)}
+.status.closed .dot{background:#E46B5D}
+
+/* header */
+header.site{position:sticky;top:0;z-index:40;background:rgba(251,245,236,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:28px;height:74px}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.brand .w{font-family:var(--script);color:var(--red);font-size:38px;line-height:.9;text-shadow:0 1px 0 rgba(0,0,0,.06)}
+.brand .s{font-family:var(--head);letter-spacing:.24em;font-size:11px;font-weight:600;color:var(--ink-2);margin-top:6px;padding-left:4px}
+nav.main{display:flex;gap:24px;margin-left:auto}
+nav.main a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-2)}
+nav.main a:hover{color:var(--red)}
+.hdr-cta{display:flex;gap:10px}
+.hdr-cta .btn{padding:10px 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero .script{font-family:var(--script);color:var(--red);font-size:clamp(64px,8vw,104px);line-height:.95;margin:6px 0 18px;display:block}
+.hero h1{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;color:var(--ink)}
+.hero p.lead{margin:18px 0 26px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.today{margin-top:28px;display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;max-width:520px}
+.today .ic{width:42px;height:42px;border-radius:12px;background:var(--sand);display:grid;place-items:center;flex:none;color:var(--red)}
+.today b{display:block;font-size:15px}
+.today span{color:var(--muted);font-size:14px}
+.hero-art{position:relative;height:560px}
+.hero-art .main{position:absolute;inset:0 0 0 60px;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,26,23,.45)}
+.hero-art .main img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero-art .sign{position:absolute;left:0;bottom:36px;width:230px;border-radius:16px;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 40px -18px rgba(30,26,23,.5);transform:rotate(-3deg)}
+.hero-art .tag{position:absolute;right:18px;top:18px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.3}
+.hero-art .tag b{font-family:var(--head);font-size:22px;letter-spacing:.02em;display:block}
+.papel{height:16px;background:
+ linear-gradient(135deg,transparent 50%,var(--cream) 50%) 0 0/24px 16px,
+ repeating-linear-gradient(90deg,var(--red) 0 96px,var(--gold) 96px 192px,var(--green) 192px 288px,var(--slate) 288px 384px)}
+
+/* facts */
+.facts{background:var(--ink);color:#F6EEE2}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fact{padding:26px 22px;border-left:1px solid rgba(255,255,255,.09)}
+.fact:first-child{border-left:0}
+.fact b{font-family:var(--head);font-size:30px;font-weight:700;display:block;color:#fff;line-height:1.05}
+.fact span{font-size:14px;color:#CDBFAE}
+.fact em{font-style:normal;color:var(--gold)}
+
+/* sections */
+section.blk{padding:88px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-h .l{max-width:680px}
+.sec-h h2{margin-top:8px}
+.sec-h p{margin:12px 0 0;color:var(--ink-2);font-size:17px}
+
+/* lunch */
+.lunch{background:var(--sand)}
+.lunch-grid{display:grid;grid-template-columns:.9fr 1.6fr;gap:28px;align-items:stretch}
+.lunch-card{background:var(--red);color:#fff;border-radius:20px;padding:34px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.lunch-card .script{font-family:var(--script);font-size:56px;line-height:1}
+.lunch-card .big{font-family:var(--head);font-size:76px;font-weight:700;line-height:.9;margin:18px 0 4px}
+.lunch-card .big small{font-size:28px;vertical-align:top;margin-right:4px}
+.lunch-card p{margin:6px 0 0;color:#FBE3E5}
+.lunch-card .live{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.lunch-card .live .dot{background:#fff}
+.lunch-card.on .live .dot{background:#7DFFB0;box-shadow:0 0 0 4px rgba(125,255,176,.3)}
+.lunch-card .btn{margin-top:18px;align-self:flex-start}
+.picks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pick{background:#fff;border-radius:16px;padding:20px 20px 18px;border:1px solid var(--line);display:flex;flex-direction:column}
+.pick .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.pick h3{font-size:24px;text-transform:uppercase}
+.pick .p{font-family:var(--head);font-weight:700;font-size:24px;color:var(--red)}
+.pick p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+
+/* favorites */
+.favs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fav{border-radius:18px;padding:26px;min-height:220px;display:flex;flex-direction:column;color:#fff;position:relative;overflow:hidden}
+.fav::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:24px solid rgba(255,255,255,.08)}
+.fav .k{font-family:var(--head);text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;font-weight:600;opacity:.85}
+.fav h3{font-size:32px;text-transform:uppercase;margin:10px 0 8px}
+.fav p{margin:0;font-size:14.5px;opacity:.92}
+.fav .p{margin-top:auto;padding-top:18px;font-family:var(--head);font-size:28px;font-weight:700}
+.f1{background:var(--red)}.f2{background:var(--ink)}.f3{background:var(--green)}.f4{background:var(--slate)}.f5{background:#8A5A2B}.f6{background:var(--red-2)}
+
+/* menu */
+.menu-sec{background:#fff;border-top:1px solid var(--line)}
+.menu-tools{position:sticky;top:74px;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -24px 8px;padding:12px 24px}
+.tools-row{display:flex;gap:12px;align-items:center}
+.search{flex:0 0 300px;display:flex;align-items:center;gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:44px}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.search input{border:0;background:transparent;font:inherit;font-size:15px;width:100%;outline:none;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:var(--ink-2)}
+.chips a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips a.dim.on{background:var(--cream);border-color:var(--line);color:var(--ink-2)}
+.menu-cols{padding-top:18px;min-height:420px}
+.cat{display:none;padding:22px 0 10px;border-top:2px solid var(--ink);margin-bottom:10px}
+.cat.active,.searching .cat{display:block}
+.cat .mi-list{columns:2;column-gap:56px}
+.cat .mi,.cat .mi-sub{break-inside:avoid}
+.mi-sub{column-span:none}
+.cat-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cat-h h3{font-size:34px;text-transform:uppercase}
+.cat[data-veg] .cat-h h3::after{content:"🌿";font-size:20px;margin-left:8px}
+.cat-n{margin-left:auto;font-size:13px;color:var(--muted)}
+.flat{background:var(--gold);color:var(--ink);font-family:var(--head);font-weight:700;font-size:18px;padding:2px 10px;border-radius:8px}
+.cat-note{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.mi-list{list-style:none;margin:12px 0 0;padding:0}
+.mi{padding:11px 0;border-bottom:1px dashed var(--line)}
+.mi:last-child{border-bottom:0}
+.mi-h{display:flex;align-items:baseline;gap:8px}
+.mi-n{font-weight:600;font-size:16px}
+.mi-h i{flex:1;border-bottom:2px dotted #D7C7AF;transform:translateY(-4px);min-width:16px}
+.mi-p{font-family:var(--head);font-weight:700;font-size:19px;color:var(--red)}
+.mi-d{margin:3px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.mi-o{list-style:none;padding:0;margin:6px 0 0;font-size:14px}
+.mi-o li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;color:var(--ink-2)}
+.mi-o b{font-weight:600;color:var(--ink);white-space:nowrap}
+.mi-sub{font-family:var(--head);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;color:var(--red);padding:16px 0 2px;border-bottom:0}
+.mi.hide,.mi-sub.hide,.searching .cat.hide{display:none}
+mark{background:#FFE7A3;color:inherit;border-radius:3px;padding:0 1px}
+.noresult{display:none;padding:40px 0;text-align:center;color:var(--muted)}
+.menu-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:20px 24px;border-radius:var(--r);background:var(--cream);border:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;position:relative}
+.gal figure img{width:100%;height:100%;object-fit:cover}
+.gal figure:first-child{grid-row:span 2}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(30,26,23,.78);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px}
+
+/* visit */
+.visit{background:var(--ink);color:#F6EEE2}
+.visit .eyebrow{color:var(--gold)}
+.visit h2{color:#fff}
+.visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.vcard{background:#2A2420;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:30px}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.now td{color:var(--gold)}
+.hours tr.now td:first-child::after{content:"Today";font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:var(--ink);border-radius:6px;padding:2px 7px;margin-left:10px;vertical-align:2px}
+.hours tr.off td:last-child{color:#E8897E}
+.vcard h3{font-size:26px;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.vrow{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.vrow:last-of-type{border-bottom:0}
+.vrow .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);display:grid;place-items:center;flex:none;color:var(--gold)}
+.vrow b{display:block;color:#fff}
+.vrow span,.vrow a{color:#CDBFAE;font-size:15px;text-decoration:none;overflow-wrap:anywhere}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.storefront{margin-top:22px;border-radius:14px;overflow:hidden;height:190px}
+.storefront img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.order{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.ord{border-radius:16px;padding:22px;background:#2A2420;border:1px solid rgba(255,255,255,.08)}
+.ord b{font-family:var(--head);font-size:24px;text-transform:uppercase;color:#fff;display:block}
+.ord p{margin:6px 0 14px;color:#CDBFAE;font-size:14.5px}
+.ord a{color:var(--gold);font-weight:600;text-decoration:none;font-size:15px}
+
+footer{background:#15120F;color:#9C9084;font-size:14px;padding:34px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .brand .w{font-size:32px}
+footer .brand .s{color:#9C9084}
+
+.mbar{display:none}
+.show-sm{display:none}
+
+@media (max-width:1060px){
+  nav.main{display:none}
+  .hdr-cta{margin-left:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:36px}
+  .hero-art{height:420px}
+  .lunch-grid,.visit-grid{grid-template-columns:1fr}
+  .favs{grid-template-columns:repeat(2,1fr)}
+  .facts .wrap{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(3){border-left:0}
+  .fact{border-top:1px solid rgba(255,255,255,.09)}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:150px}
+  .wrap{padding:0 18px}
+  .hide-sm{display:none}
+  .show-sm{display:inline}
+  header.site .wrap{height:62px}
+  .brand .w{font-size:32px}
+  .hdr-cta .btn-ghost{display:none}
+  .hdr-cta .btn{padding:9px 14px}
+  .hero .wrap{padding-top:26px;padding-bottom:40px}
+  .hero .script{font-size:70px}
+  .hero h1{font-size:27px}
+  .hero p.lead{font-size:16.5px}
+  .hero-ctas .btn{flex:1 1 auto}
+  .hero-art{height:330px}
+  .hero-art .main{left:30px}
+  .hero-art .sign{width:150px;bottom:18px;border-width:4px}
+  .fact{padding:18px 14px}
+  .fact b{font-size:24px}
+  .fact span{font-size:13px}
+  section.blk{padding:60px 0}
+  .picks{grid-template-columns:1fr}
+  .lunch-card{padding:26px}
+  .favs{grid-template-columns:1fr}
+  .fav{min-height:0}
+  .menu-tools{top:62px;margin:0 -18px 8px;padding:10px 18px}
+  .tools-row{flex-direction:column;align-items:stretch;gap:10px}
+  .search{flex:none}
+  .cat .mi-list{columns:1}
+  .cat-h h3{font-size:30px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 150px}
+  .gal figure:first-child{grid-row:auto;grid-column:span 2}
+  .order{grid-template-columns:1fr}
+  .vcard{padding:22px}
+  body{padding-bottom:74px}
+  .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+  .mbar a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#fff;font-size:12.5px;font-weight:600;padding:8px 4px;border-radius:12px}
+  .mbar a:first-child{background:var(--red)}
+  .mbar svg{width:20px;height:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <span class="status" id="status"><span class="dot"></span><span id="status-t">Dine in or carry out</span></span>
+    <span><span class="hide-sm">327 Killian Rd, Suite A-10, Columbia &nbsp;·&nbsp; </span><a href="tel:+18037867369">(803) 786-7369</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Monterrey’s Mexican Restaurant home"><span class="w">Monterrey’s</span><span class="s">MEXICAN RESTAURANT</span></a>
+    <nav class="main">
+      <a href="#lunch">Lunch Specials</a>
+      <a href="#menu">Menu</a>
+      <a href="#favorites">House Favorites</a>
+      <a href="#photos">Photos</a>
+      <a href="#visit">Hours &amp; Directions</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn btn-ghost" href="#order">Order delivery</a>
+      <a class="btn btn-red" href="tel:+18037867369"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="hide-sm">Call to order</span><span class="show-sm">Call</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Dine in · Carry out · Delivery</span>
+      <span class="script" aria-hidden="true">Monterrey’s</span>
+      <h1>Mexican favorites on Killian Road, Columbia</h1>
+      <p class="lead">Sizzling fajitas, ribeye on the grill, 30 combination plates and weekday lunch specials from $5.25. Pull up a chair in the dining room or call ahead for carryout.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red" href="#menu">See the full menu</a>
+        <a class="btn btn-ghost" href="tel:+18037867369">Call for carryout</a>
+      </div>
+      <div class="today">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b id="today-h">Mon–Thu 11am–9pm · Fri 11am–10pm</b><span id="today-s">Saturday 11:30am–9pm · Closed Sunday</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="main"><img src="img/bar-booths.jpg" alt="Monterrey’s dining room, with booths, tables and the bar under a chandelier" width="1350" height="1800"></div>
+      <div class="sign"><img src="img/sign.jpg" alt="The red Monterrey’s Mexican Restaurant sign over the front door" width="645" height="646"></div>
+      <div class="tag"><b>Dine in · Carry out</b>Delivery through DoorDash</div>
+    </div>
+  </div>
+  <div class="papel" aria-hidden="true"></div>
+</section>
+
+<section class="facts" aria-label="At a glance">
+  <div class="wrap">
+    <div class="fact"><b>Lunch from <em>$5.25</em></b><span>Monday–Saturday, 11am–3pm</span></div>
+    <div class="fact"><b>30 combo plates</b><span>Every one of them $8.99</span></div>
+    <div class="fact"><b>Fajitas for two</b><span>Beef, chicken or shrimp, from $25.50</span></div>
+    <div class="fact"><b>Kids eat for <em>$4.25+</em></b><span>Ages 10 &amp; under, drink included</span></div>
+  </div>
+</section>
+
+<section class="blk lunch" id="lunch">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="l">
+        <span class="eyebrow">Weekday lunch</span>
+        <h2>Lunch specials, Monday to Saturday</h2>
+        <p>Served 11am to 3pm, with 17 plates to choose from. A few to start with:</p>
+      </div>
+    </div>
+    <div class="lunch-grid">
+      <div class="lunch-card" id="lunch-card">
+        <span class="script">Lunch</span>
+        <div class="big"><small>from $</small>5.25</div>
+        <p>Burritos, enchiladas, chimichangas, quesadillas and lunch fajitas, all with rice, beans or salad.</p>
+        <div class="live"><span class="dot"></span><span id="lunch-live">Served Mon–Sat, 11am–3pm</span></div>
+        <a class="btn btn-light" href="#m-lunch">See all 17 lunch plates</a>
+      </div>
+      <div class="picks">
+        <div class="pick"><div class="t"><h3>Lunch Fajitas</h3><span class="p">$8.50</span></div><p>Beef or chicken with tomatoes, onions &amp; bell peppers, rice, beans, three flour tortillas &amp; guacamole salad.</p></div>
+        <div class="pick"><div class="t"><h3>Special #1</h3><span class="p">$7.50</span></div><p>Chile relleno, taco, fried beans &amp; guacamole salad.</p></div>
+        <div class="pick"><div class="t"><h3>Chimichanga</h3><span class="p">$7.50</span></div><p>Deep-fried flour tortilla with beef tips or chicken, topped with nacho cheese. Guacamole salad &amp; sour cream.</p></div>
+        <div class="pick"><div class="t"><h3>Speedy Gonzales</h3><span class="p">$6.25</span></div><p>One taco, one enchilada &amp; your choice of rice or beans.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="favorites">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="l">
+        <span class="eyebrow">House favorites</span>
+        <h2>The plates with our name on them</h2>
+        <p>Big plates for big appetites, straight off the Monterrey’s menu.</p>
+      </div>
+      <a class="btn btn-ghost" href="#menu">Browse every dish</a>
+    </div>
+    <div class="favs">
+      <div class="fav f1"><span class="k">Chicken</span><h3>Pollo Al Monterrey</h3><p>Two grilled chicken breasts topped with shrimp, queso, pico de gallo &amp; avocado, with rice, beans &amp; tortillas.</p><span class="p">$15.99</span></div>
+      <div class="fav f2"><span class="k">On the grill</span><h3>Muy Bueno Steak</h3><p>8 oz. ribeye and five grilled shrimp with mushrooms, peppers &amp; onions, topped with cheese &amp; enchilada sauce.</p><span class="p">$17.25</span></div>
+      <div class="fav f3"><span class="k">To share</span><h3>Parrillada for Two</h3><p>Pork, grilled shrimp, beef strips &amp; chicken fajitas for two, with guacamole, pico, sour cream &amp; six tortillas.</p><span class="p">$28.99</span></div>
+      <div class="fav f4"><span class="k">Especialidades</span><h3>Chile Colorado</h3><p>8 oz. of beef strips cooked in Monterrey red chile sauce, with rice, beans &amp; three flour tortillas.</p><span class="p">$13.99</span></div>
+      <div class="fav f5"><span class="k">Burritos</span><h3>Burrito Monterrey</h3><p>A pork-filled burrito topped with queso &amp; green salsa, served with rice &amp; beans.</p><span class="p">$9.99</span></div>
+      <div class="fav f6"><span class="k">Fajitas</span><h3>Shrimp Fajitas</h3><p>Eighteen shrimp with mushrooms, tomatoes, onions &amp; bell peppers, with rice, beans &amp; guacamole salad.</p><span class="p">$18.99</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk menu-sec" id="menu">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="l">
+        <span class="eyebrow">The full menu</span>
+        <h2>Everything we make</h2>
+        <p>169 dishes in 16 sections. Pick a section or search for a favorite.</p>
+      </div>
+    </div>
+    <div class="menu-tools">
+      <div class="tools-row">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search: shrimp, chimichanga, queso…" autocomplete="off" aria-label="Search the menu"></label>
+        <nav class="chips" id="chips" aria-label="Menu sections"><a href="#m-lunch" data-c="lunch">Lunch Specials</a><a href="#m-appetizers" data-c="appetizers">Appetizers</a><a href="#m-fajitas" data-c="fajitas">Fajitas</a><a href="#m-grill" data-c="grill">On the Grill</a><a href="#m-especialidades" data-c="especialidades">Especialidades</a><a href="#m-combos" data-c="combos">Combinations</a><a href="#m-chicken" data-c="chicken">Chicken</a><a href="#m-seafood" data-c="seafood">Seafood</a><a href="#m-burritos" data-c="burritos">Burritos</a><a href="#m-vegetarian" data-c="vegetarian">Vegetarian</a><a href="#m-salads" data-c="salads">Salads</a><a href="#m-soups" data-c="soups">Homemade Soups</a><a href="#m-kids" data-c="kids">Kids</a><a href="#m-alacarte" data-c="alacarte">À la Carte</a><a href="#m-sides" data-c="sides">Sides</a><a href="#m-desserts" data-c="desserts">Desserts</a></nav>
+      </div>
+    </div>
+    <div class="menu-cols" id="menu-cols">
+<section class="cat" id="m-lunch"><header class="cat-h"><h3>Lunch Specials</h3><span class="cat-n">17 items</span></header><p class="cat-note">Monday–Saturday, 11am–3pm</p><p class="cat-note">Extra charge for all substitutions. Takeout orders $0.25 extra. Substitute cheese dip for salsa, add $1.75.</p><ul class="mi-list"><li class="mi" data-s="special #1 chile relleno, taco, fried beans &amp; guacamole salad lunch specials"><div class="mi-h"><span class="mi-n">Special #1</span><i></i><span class="mi-p">$7.50</span></div><p class="mi-d">Chile relleno, taco, fried beans &amp; guacamole salad</p></li><li class="mi" data-s="special #2 beef burrito, mexican rice &amp; fried beans lunch specials"><div class="mi-h"><span class="mi-n">Special #2</span><i></i><span class="mi-p">$6.99</span></div><p class="mi-d">Beef burrito, Mexican rice &amp; fried beans</p></li><li class="mi" data-s="special #3 one enchilada, rice &amp; fried beans lunch specials"><div class="mi-h"><span class="mi-n">Special #3</span><i></i><span class="mi-p">$5.99</span></div><p class="mi-d">One enchilada, rice &amp; fried beans</p></li><li class="mi" data-s="special #4 one chile relleno, rice &amp; fried beans lunch specials"><div class="mi-h"><span class="mi-n">Special #4</span><i></i><span class="mi-p">$6.50</span></div><p class="mi-d">One chile relleno, rice &amp; fried beans</p></li><li class="mi" data-s="special #5 one beef burrito, taco &amp; mexican rice lunch specials"><div class="mi-h"><span class="mi-n">Special #5</span><i></i><span class="mi-p">$6.99</span></div><p class="mi-d">One beef burrito, taco &amp; Mexican rice</p></li><li class="mi" data-s="special #6 one burrito, enchilada &amp; rice lunch specials"><div class="mi-h"><span class="mi-n">Special #6</span><i></i><span class="mi-p">$6.99</span></div><p class="mi-d">One burrito, enchilada &amp; rice</p></li><li class="mi" data-s="special #7 one taco, tostada with beef &amp; cheese, served with rice lunch specials"><div class="mi-h"><span class="mi-n">Special #7</span><i></i><span class="mi-p">$6.50</span></div><p class="mi-d">One taco, tostada with beef &amp; cheese, served with rice</p></li><li class="mi" data-s="speedy gonzales one taco, one enchilada &amp; choice of rice or beans lunch specials"><div class="mi-h"><span class="mi-n">Speedy Gonzales</span><i></i><span class="mi-p">$6.25</span></div><p class="mi-d">One taco, one enchilada &amp; choice of rice or beans</p></li><li class="mi" data-s="taco salad crispy flour tortilla filled with ground beef or chicken &amp; beans, lettuce, tomatoes, cheese, sour cream &amp; guacamole lunch specials"><div class="mi-h"><span class="mi-n">Taco Salad</span><i></i><span class="mi-p">$6.75</span></div><p class="mi-d">Crispy flour tortilla filled with ground beef or chicken &amp; beans, lettuce, tomatoes, cheese, sour cream &amp; guacamole</p></li><li class="mi" data-s="quesadilla mexicana flour tortilla grilled &amp; stuffed with cheese, beef tips or chicken, refried beans, onions, tomatoes &amp; bell peppers. served with guacamole salad &amp; sour cream lunch specials"><div class="mi-h"><span class="mi-n">Quesadilla Mexicana</span><i></i><span class="mi-p">$7.25</span></div><p class="mi-d">Flour tortilla grilled &amp; stuffed with cheese, beef tips or chicken, refried beans, onions, tomatoes &amp; bell peppers. Served with guacamole salad &amp; sour cream</p></li><li class="mi" data-s="enchiladas rancheras two cheese enchiladas topped with beef tips or grilled chicken cooked with onions, tomatoes, bell peppers &amp; topped with enchilada sauce. served with sour cream, lettuce &amp; guacamole lunch specials"><div class="mi-h"><span class="mi-n">Enchiladas Rancheras</span><i></i><span class="mi-p">$7.25</span></div><p class="mi-d">Two cheese enchiladas topped with beef tips OR grilled chicken cooked with onions, tomatoes, bell peppers &amp; topped with enchilada sauce. Served with sour cream, lettuce &amp; guacamole</p></li><li class="mi" data-s="chimichanga flour tortilla deep-fried, filled with beef tips or chicken, fried bean &amp; topped with nacho cheese &amp; tomato sauce. served with guacamole salad &amp; sour cream. lunch specials"><div class="mi-h"><span class="mi-n">Chimichanga</span><i></i><span class="mi-p">$7.50</span></div><p class="mi-d">Flour tortilla deep-fried, filled with beef tips OR chicken, fried bean &amp; topped with nacho cheese &amp; tomato sauce. Served with guacamole salad &amp; sour cream.</p></li><li class="mi" data-s="huevos rancheros two over-easy style eggs topped with mexican sauce &amp; served with rice, refried beans &amp; three flour tortillas. (after 3pm - $7.25) lunch specials"><div class="mi-h"><span class="mi-n">Huevos Rancheros</span><i></i><span class="mi-p">$7.50</span></div><p class="mi-d">Two over-easy style eggs topped with Mexican sauce &amp; served with rice, refried beans &amp; three flour tortillas. (After 3pm - $7.25)</p></li><li class="mi" data-s="lunch fajitas your choice of beef, chicken or shrimp cooked with tomatoes, onions &amp; bell peppers. served with rice, beans, three flour tortillas &amp; guacamole salad lunch specials"><div class="mi-h"><span class="mi-n">Lunch Fajitas</span><i></i><span class="mi-p"></span></div><p class="mi-d">Your choice of beef, chicken or shrimp cooked with tomatoes, onions &amp; bell peppers. Served with rice, beans, three flour tortillas &amp; guacamole salad</p><ul class="mi-o"><li><span>Beef or Chicken</span><b>$8.50</b></li><li><span>Beef and Chicken</span><b>$8.50</b></li><li><span>Beef, Chicken &amp; Shrimp</span><b>$9.99</b></li></ul></li><li class="mi" data-s="burrito deluxe choice of chicken or beef filled with beans &amp; served with lettuce, tomato, sour cream &amp; guacamole lunch specials"><div class="mi-h"><span class="mi-n">Burrito Deluxe</span><i></i><span class="mi-p">$5.25</span></div><p class="mi-d">Choice of chicken or beef filled with beans &amp; served with lettuce, tomato, sour cream &amp; guacamole</p></li><li class="mi" data-s="spinach quesadilla served with a side of rice lunch specials"><div class="mi-h"><span class="mi-n">Spinach Quesadilla</span><i></i><span class="mi-p">$6.50</span></div><p class="mi-d">Served with a side of rice</p></li><li class="mi" data-s="mushroom quesadilla served with one potato enchilada lunch specials"><div class="mi-h"><span class="mi-n">Mushroom Quesadilla</span><i></i><span class="mi-p">$6.50</span></div><p class="mi-d">Served with one potato enchilada</p></li></ul></section>
+<section class="cat" id="m-appetizers"><header class="cat-h"><h3>Appetizers</h3><span class="cat-n">13 items</span></header><ul class="mi-list"><li class="mi" data-s="queso fundido tejano shrimp, mexican chorizo, onions &amp; mushrooms served with flour tortillas appetizers"><div class="mi-h"><span class="mi-n">Queso Fundido Tejano</span><i></i><span class="mi-p">$11.95</span></div><p class="mi-d">Shrimp, Mexican chorizo, onions &amp; mushrooms served with flour tortillas</p></li><li class="mi-sub">Dips</li><li class="mi" data-s="guacamole fresco  appetizers"><div class="mi-h"><span class="mi-n">Guacamole Fresco</span><i></i><span class="mi-p">$10.25</span></div></li><li class="mi" data-s="guacamole dip  appetizers"><div class="mi-h"><span class="mi-n">Guacamole Dip</span><i></i><span class="mi-p">$6.25</span></div></li><li class="mi" data-s="cheese dip  appetizers"><div class="mi-h"><span class="mi-n">Cheese Dip</span><i></i><span class="mi-p">$6.25</span></div></li><li class="mi" data-s="bean dip  appetizers"><div class="mi-h"><span class="mi-n">Bean Dip</span><i></i><span class="mi-p">$6.25</span></div></li><li class="mi" data-s="spinach dip  appetizers"><div class="mi-h"><span class="mi-n">Spinach Dip</span><i></i><span class="mi-p">$6.50</span></div></li><li class="mi-sub">Nachos</li><li class="mi" data-s="cheese nachos  appetizers"><div class="mi-h"><span class="mi-n">Cheese Nachos</span><i></i><span class="mi-p">$6.25</span></div></li><li class="mi" data-s="bean nachos  appetizers"><div class="mi-h"><span class="mi-n">Bean Nachos</span><i></i><span class="mi-p">$7.25</span></div></li><li class="mi" data-s="beef nachos  appetizers"><div class="mi-h"><span class="mi-n">Beef Nachos</span><i></i><span class="mi-p">$8.50</span></div></li><li class="mi" data-s="beef &amp; bean nachos  appetizers"><div class="mi-h"><span class="mi-n">Beef &amp; Bean Nachos</span><i></i><span class="mi-p">$9.50</span></div></li><li class="mi" data-s="nachos supreme topped with ground beef or shredded chicken, lettuce, tomatoes, sour cream &amp; guacamole appetizers"><div class="mi-h"><span class="mi-n">Nachos Supreme</span><i></i><span class="mi-p">$10.50</span></div><p class="mi-d">Topped with ground beef OR shredded chicken, lettuce, tomatoes, sour cream &amp; guacamole</p></li><li class="mi" data-s="fajitas nachos (beef or chicken)  appetizers"><div class="mi-h"><span class="mi-n">Fajitas Nachos (Beef or Chicken)</span><i></i><span class="mi-p">$14.50</span></div></li><li class="mi" data-s="fajitas nacho trio  appetizers"><div class="mi-h"><span class="mi-n">Fajitas Nacho Trio</span><i></i><span class="mi-p">$16.99</span></div></li></ul></section>
+<section class="cat" id="m-fajitas"><header class="cat-h"><h3>Fajitas</h3><span class="cat-n">3 items</span></header><ul class="mi-list"><li class="mi" data-s="shrimp fajitas eighteen shrimp cooked with mushrooms, tomatoes, onions &amp; bell peppers. served with rice, beans, guacamole salad &amp; 3 flour tortillas fajitas"><div class="mi-h"><span class="mi-n">Shrimp Fajitas</span><i></i><span class="mi-p">$18.99</span></div><p class="mi-d">Eighteen shrimp cooked with mushrooms, tomatoes, onions &amp; bell peppers. Served with rice, beans, guacamole salad &amp; 3 flour tortillas</p></li><li class="mi" data-s="fajitas your choice of beef, chicken, or shrimp cooked with tomatoes, onions &amp; bell peppers. served with rice, beans, guacamole salad &amp; 3 flour tortillas. fajitas"><div class="mi-h"><span class="mi-n">Fajitas</span><i></i><span class="mi-p"></span></div><p class="mi-d">Your choice of beef, chicken, or shrimp cooked with tomatoes, onions &amp; bell peppers. Served with rice, beans, guacamole salad &amp; 3 flour tortillas.</p><ul class="mi-o"><li><span>Beef or chicken</span><b>$14.50</b></li><li><span>Beef and chicken</span><b>$14.50</b></li><li><span>Beef, chicken &amp; shrimp</span><b>$16.99</b></li></ul></li><li class="mi" data-s="fajitas for 2  fajitas"><div class="mi-h"><span class="mi-n">Fajitas for 2</span><i></i><span class="mi-p"></span></div><ul class="mi-o"><li><span>Beef or Chicken</span><b>$25.50</b></li><li><span>Beef and Chicken</span><b>$25.50</b></li><li><span>Beef, chicken &amp; shrimp</span><b>$27.99</b></li><li><span>Shrimp</span><b>$29.99</b></li></ul></li></ul></section>
+<section class="cat" id="m-grill"><header class="cat-h"><h3>On the Grill</h3><span class="cat-n">6 items</span></header><ul class="mi-list"><li class="mi" data-s="steak ranchero 8 oz. ribeye steak cooked with special ranchero sauce. served with beans, rice &amp; three flour tortillas on the grill"><div class="mi-h"><span class="mi-n">Steak Ranchero</span><i></i><span class="mi-p">$14.25</span></div><p class="mi-d">8 oz. Ribeye steak cooked with special ranchero sauce. Served with beans, rice &amp; three flour tortillas</p></li><li class="mi" data-s="steak tanpiqueno 8 oz. ribeye steak served with rice, guacamole salad &amp; three flour tortillas on the grill"><div class="mi-h"><span class="mi-n">Steak Tanpiqueno</span><i></i><span class="mi-p">$14.25</span></div><p class="mi-d">8 oz. Ribeye steak served with rice, guacamole salad &amp; three flour tortillas</p></li><li class="mi" data-s="carne asada 8 oz. ribeye steak cooked with onions and served with guacamole salad, rice, beans &amp; three flour tortillas on the grill"><div class="mi-h"><span class="mi-n">Carne Asada</span><i></i><span class="mi-p">$15.50</span></div><p class="mi-d">8 oz. Ribeye steak cooked with onions and served with guacamole salad, rice, beans &amp; three flour tortillas</p></li><li class="mi" data-s="parrillada a serving of pork, grilled shrimp, beef strips, &amp; chicken fajitas served with refried beans, guacamole dip, pico de gallo, sour cream &amp; three flour tortillas on the grill"><div class="mi-h"><span class="mi-n">Parrillada</span><i></i><span class="mi-p">$14.99</span></div><p class="mi-d">A serving of pork, grilled shrimp, beef strips, &amp; chicken fajitas served with refried beans, guacamole dip, pico de gallo, sour cream &amp; three flour tortillas</p></li><li class="mi" data-s="parrillada for two a serving of pork, grilled shrimp, beef strips &amp; chicken fajitas for two, served with refried beans, guacamole dip, pico de gallo, sour cream &amp; six flour tortillas on the grill"><div class="mi-h"><span class="mi-n">Parrillada For Two</span><i></i><span class="mi-p">$28.99</span></div><p class="mi-d">A serving of pork, grilled shrimp, beef strips &amp; chicken fajitas for two, served with refried beans, guacamole dip, pico de gallo, sour cream &amp; six flour tortillas</p></li><li class="mi" data-s="muy bueno steak 8 oz. ribeye steak, five grilled shrimp cooked with mushrooms, tomatoes, bell peppers &amp; onions all topped with cheese &amp; enchilada sauce. served with rice, lettuce, pico de gallo, sour cream, guacamole &amp; three flour tortillas on the grill"><div class="mi-h"><span class="mi-n">Muy Bueno Steak</span><i></i><span class="mi-p">$17.25</span></div><p class="mi-d">8 oz. Ribeye steak, five grilled shrimp cooked with mushrooms, tomatoes, bell peppers &amp; onions all topped with cheese &amp; enchilada sauce. Served with rice, lettuce, pico de gallo, sour cream, guacamole &amp; three flour tortillas</p></li></ul></section>
+<section class="cat" id="m-especialidades"><header class="cat-h"><h3>Especialidades</h3><span class="cat-n">19 items</span></header><p class="cat-note">All chicken and beef tips are cooked with tomatoes, onions &amp; bell pepper</p><p class="cat-note">Extra tortillas $0.25 each</p><ul class="mi-list"><li class="mi" data-s="taquitos mexicanos four fried, rolled corn tortillas stuffed with shredded chicken or beef tips cooked with onions, tomatoes &amp; bell peppers. served with guacamole salad, sour cream &amp; shredded cheese especialidades"><div class="mi-h"><span class="mi-n">Taquitos Mexicanos</span><i></i><span class="mi-p">$8.99</span></div><p class="mi-d">Four fried, rolled corn tortillas stuffed with shredded chicken or beef tips cooked with onions, tomatoes &amp; bell peppers. Served with guacamole salad, sour cream &amp; shredded cheese</p></li><li class="mi" data-s="fajita quesadilla choice of beef strips or grilled chicken cooked with tomatoes, onions &amp; bell peppers. served with rice, guacamole salad &amp; sour cream especialidades"><div class="mi-h"><span class="mi-n">Fajita Quesadilla</span><i></i><span class="mi-p">$10.99</span></div><p class="mi-d">Choice of beef strips or grilled chicken cooked with tomatoes, onions &amp; bell peppers. Served with rice, guacamole salad &amp; sour cream</p></li><li class="mi" data-s="quesadilla mexicana grilled flour tortillas stuffed with beef tips or shredded chicken &amp; refried beans. cooked with tomatoes, onions &amp; bell peppers. served with guacamole salad &amp; sour cream especialidades"><div class="mi-h"><span class="mi-n">Quesadilla Mexicana</span><i></i><span class="mi-p">$8.99</span></div><p class="mi-d">Grilled flour tortillas stuffed with beef tips OR shredded chicken &amp; refried beans. Cooked with tomatoes, onions &amp; bell peppers. Served with guacamole salad &amp; sour cream</p></li><li class="mi" data-s="chimichanga flour tortilla deep-fried filled with beef tips or shredded chicken, refried beans, topped with queso blanco &amp; tomato sauce. served with guacamole salad, sour cream &amp; refried beans especialidades"><div class="mi-h"><span class="mi-n">Chimichanga</span><i></i><span class="mi-p">$8.99</span></div><p class="mi-d">Flour tortilla deep-fried filled with beef tips OR shredded chicken, refried beans, topped with queso blanco &amp; tomato sauce. Served with guacamole salad, sour cream &amp; refried beans</p></li><li class="mi" data-s="enchilada supreme for the enchilada lover! four enchiladas - one shredded chicken, one ground beef, one cheese and one bean. all topped with enchilada sauce, lettuce, tomatoes, sour cream &amp; guacamole especialidades"><div class="mi-h"><span class="mi-n">Enchilada Supreme</span><i></i><span class="mi-p">$10.25</span></div><p class="mi-d">For the enchilada lover! Four enchiladas - one shredded chicken, one ground beef, one cheese and one bean. All topped with enchilada sauce, lettuce, tomatoes, sour cream &amp; guacamole</p></li><li class="mi" data-s="a little of everything chalupa, chile relleno, beef taco, beef enchilada &amp; beef burrito. served with rice &amp; beans especialidades"><div class="mi-h"><span class="mi-n">A Little of Everything</span><i></i><span class="mi-p">$15.99</span></div><p class="mi-d">Chalupa, chile relleno, beef taco, beef enchilada &amp; beef burrito. Served with rice &amp; beans</p></li><li class="mi" data-s="carnitas dinner a generous portion of deep fried pork served with guacamole salad, pico de gallo, refried beans, rice &amp; three flour tortillas especialidades"><div class="mi-h"><span class="mi-n">Carnitas Dinner</span><i></i><span class="mi-p">$14.99</span></div><p class="mi-d">A generous portion of deep fried pork served with guacamole salad, pico de gallo, refried beans, rice &amp; three flour tortillas</p></li><li class="mi" data-s="enchiladas rancheras two cheese enchiladas topped with beef tips or grilled chicken cooked with tomatoes, onions &amp; bell peppers topped with enchilada sauce. served with guacamole salad &amp; sour cream especialidades"><div class="mi-h"><span class="mi-n">Enchiladas Rancheras</span><i></i><span class="mi-p">$8.25</span></div><p class="mi-d">Two cheese enchiladas topped with beef tips OR grilled chicken cooked with tomatoes, onions &amp; bell peppers topped with enchilada sauce. Served with guacamole salad &amp; sour cream</p></li><li class="mi" data-s="yolandas three chicken enchiladas topped with tomato sauce served with rice, guacamole salad &amp; sour cream especialidades"><div class="mi-h"><span class="mi-n">Yolandas</span><i></i><span class="mi-p">$10.25</span></div><p class="mi-d">Three chicken enchiladas topped with tomato sauce served with rice, guacamole salad &amp; sour cream</p></li><li class="mi" data-s="spinach quesadilla &amp; enchilada grilled flour tortilla filled with spinach, onions, tomatoes &amp; cheese. your choice of chicken or beef enchilada especialidades"><div class="mi-h"><span class="mi-n">Spinach Quesadilla &amp; Enchilada</span><i></i><span class="mi-p">$7.75</span></div><p class="mi-d">Grilled flour tortilla filled with spinach, onions, tomatoes &amp; cheese. Your choice of chicken or beef enchilada</p></li><li class="mi" data-s="grilled quesadilla grilled flour tortilla filled with cheese and your choice of beef strips or grilled chicken, served with guacamole salad &amp; sour cream especialidades"><div class="mi-h"><span class="mi-n">Grilled Quesadilla</span><i></i><span class="mi-p">$8.99</span></div><p class="mi-d">Grilled flour tortilla filled with cheese and your choice of beef strips or grilled chicken, served with guacamole salad &amp; sour cream</p></li><li class="mi" data-s="la superior one burrito, one chile relleno &amp; one chalupa especialidades"><div class="mi-h"><span class="mi-n">La Superior</span><i></i><span class="mi-p">$8.99</span></div><p class="mi-d">One burrito, one chile relleno &amp; one chalupa</p></li><li class="mi" data-s="la favorita one burrito, one chile relleno &amp; one enchilada especialidades"><div class="mi-h"><span class="mi-n">La Favorita</span><i></i><span class="mi-p">$8.99</span></div><p class="mi-d">One burrito, one chile relleno &amp; one enchilada</p></li><li class="mi" data-s="chile colorado 8 oz. of beef strips cooked with monterrey red chile sauce. served with rice, beans &amp; three flour tortillas especialidades"><div class="mi-h"><span class="mi-n">Chile Colorado</span><i></i><span class="mi-p">$13.99</span></div><p class="mi-d">8 oz. of beef strips cooked with Monterrey Red Chile sauce. Served with rice, beans &amp; three flour tortillas</p></li><li class="mi" data-s="mexican lasagna corn tortilla chips cooked in tomato sauce with ground beef or shredded chicken topped with cheese. served with rice, guacamole salad &amp; sour cream especialidades"><div class="mi-h"><span class="mi-n">Mexican Lasagna</span><i></i><span class="mi-p">$10.25</span></div><p class="mi-d">Corn tortilla chips cooked in tomato sauce with ground beef OR shredded chicken topped with cheese. Served with rice, guacamole salad &amp; sour cream</p></li><li class="mi" data-s="tacos al carbon three flour tortillas filled with beef strips and served with beans &amp; pico de gallo especialidades"><div class="mi-h"><span class="mi-n">Tacos al Carbon</span><i></i><span class="mi-p">$10.25</span></div><p class="mi-d">Three flour tortillas filled with beef strips and served with beans &amp; pico de gallo</p></li><li class="mi" data-s="el tapatio one tostada topped with beef tips, lettuce, shredded cheese, guacamole &amp; sour cream. served with rice &amp; beans especialidades"><div class="mi-h"><span class="mi-n">El Tapatio</span><i></i><span class="mi-p">$8.99</span></div><p class="mi-d">One tostada topped with beef tips, lettuce, shredded cheese, guacamole &amp; sour cream. Served with rice &amp; beans</p></li><li class="mi" data-s="queso burger 3 oz. beef patty with tomato, onions, lettuce &amp; cheese served with fries especialidades"><div class="mi-h"><span class="mi-n">Queso Burger</span><i></i><span class="mi-p">$7.25</span></div><p class="mi-d">3 oz. beef patty with tomato, onions, lettuce &amp; cheese served with fries</p></li><li class="mi" data-s="chile poblano y carne asada carne asada steak cooked with onions, served with a chile poblano and rice especialidades"><div class="mi-h"><span class="mi-n">Chile Poblano y Carne Asada</span><i></i><span class="mi-p">$14.99</span></div><p class="mi-d">Carne Asada steak cooked with onions, served with a chile poblano and rice</p></li></ul></section>
+<section class="cat" id="m-combos"><header class="cat-h"><h3>Combinations</h3><span class="flat">All $8.99</span><span class="cat-n">30 items</span></header><p class="cat-note">Every combo is $8.99</p><ul class="mi-list"><li class="mi" data-s="combo #1 one taco, two enchiladas with your choice of rice or beans combinations"><div class="mi-h"><span class="mi-n">Combo #1</span><i></i><span class="mi-p"></span></div><p class="mi-d">One taco, two enchiladas with your choice of rice or beans</p></li><li class="mi" data-s="combo #2 one taco, one enchilada &amp; one chalupa combinations"><div class="mi-h"><span class="mi-n">Combo #2</span><i></i><span class="mi-p"></span></div><p class="mi-d">One taco, one enchilada &amp; one chalupa</p></li><li class="mi" data-s="combo #3 one enchilada, one taco &amp; one chile relleno combinations"><div class="mi-h"><span class="mi-n">Combo #3</span><i></i><span class="mi-p"></span></div><p class="mi-d">One enchilada, one taco &amp; one chile relleno</p></li><li class="mi" data-s="combo #4 one taco, one enchilada &amp; one tostada with cheese &amp; beef combinations"><div class="mi-h"><span class="mi-n">Combo #4</span><i></i><span class="mi-p"></span></div><p class="mi-d">One taco, one enchilada &amp; one tostada with cheese &amp; beef</p></li><li class="mi" data-s="combo #5 one beef &amp; one cheese enchilada with rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #5</span><i></i><span class="mi-p"></span></div><p class="mi-d">One beef &amp; one cheese enchilada with rice &amp; beans</p></li><li class="mi" data-s="combo #6 one enchilada &amp; one taco with rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #6</span><i></i><span class="mi-p"></span></div><p class="mi-d">One enchilada &amp; one taco with rice &amp; beans</p></li><li class="mi" data-s="combo #7 one enchilada, one chile relleno with rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #7</span><i></i><span class="mi-p"></span></div><p class="mi-d">One enchilada, one chile relleno with rice &amp; beans</p></li><li class="mi" data-s="combo #8 one enchilada &amp; one tamale with rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #8</span><i></i><span class="mi-p"></span></div><p class="mi-d">One enchilada &amp; one tamale with rice &amp; beans</p></li><li class="mi" data-s="combo #9 two chalupas with rice combinations"><div class="mi-h"><span class="mi-n">Combo #9</span><i></i><span class="mi-p"></span></div><p class="mi-d">Two chalupas with rice</p></li><li class="mi" data-s="combo #10 two tacos with rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #10</span><i></i><span class="mi-p"></span></div><p class="mi-d">Two tacos with rice &amp; beans</p></li><li class="mi" data-s="combo #11 one burrito, one taco &amp; one enchilada combinations"><div class="mi-h"><span class="mi-n">Combo #11</span><i></i><span class="mi-p"></span></div><p class="mi-d">One burrito, one taco &amp; one enchilada</p></li><li class="mi" data-s="combo #12 one chalupa, one chile relleno &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #12</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chalupa, one chile relleno &amp; beans</p></li><li class="mi" data-s="combo #13 one burrito, chile relleno &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #13</span><i></i><span class="mi-p"></span></div><p class="mi-d">One burrito, chile relleno &amp; beans</p></li><li class="mi" data-s="combo #14 one burrito, one enchilada &amp; one tamale combinations"><div class="mi-h"><span class="mi-n">Combo #14</span><i></i><span class="mi-p"></span></div><p class="mi-d">One burrito, one enchilada &amp; one tamale</p></li><li class="mi" data-s="combo #15 one chalupa, one tostada with queso &amp; beef and one taco combinations"><div class="mi-h"><span class="mi-n">Combo #15</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chalupa, one tostada with queso &amp; beef and one taco</p></li><li class="mi" data-s="combo #16 one chalupa, one chile relleno &amp; one enchilada combinations"><div class="mi-h"><span class="mi-n">Combo #16</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chalupa, one chile relleno &amp; one enchilada</p></li><li class="mi" data-s="combo #17 one chile relleno, one taco &amp; one chalupa combinations"><div class="mi-h"><span class="mi-n">Combo #17</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chile relleno, one taco &amp; one chalupa</p></li><li class="mi" data-s="combo #18 one burrito, one taco, rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #18</span><i></i><span class="mi-p"></span></div><p class="mi-d">One burrito, one taco, rice &amp; beans</p></li><li class="mi" data-s="combo #19 one tostaguac, one enchilada &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #19</span><i></i><span class="mi-p"></span></div><p class="mi-d">One tostaguac, one enchilada &amp; beans</p></li><li class="mi" data-s="combo #20 one taco, one chile relleno &amp; one burrito combinations"><div class="mi-h"><span class="mi-n">Combo #20</span><i></i><span class="mi-p"></span></div><p class="mi-d">One taco, one chile relleno &amp; one burrito</p></li><li class="mi" data-s="combo #21 one chalupa, one burrito &amp; one taco combinations"><div class="mi-h"><span class="mi-n">Combo #21</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chalupa, one burrito &amp; one taco</p></li><li class="mi" data-s="combo #22 one tostaguac, one chile relleno &amp; one taco combinations"><div class="mi-h"><span class="mi-n">Combo #22</span><i></i><span class="mi-p"></span></div><p class="mi-d">One tostaguac, one chile relleno &amp; one taco</p></li><li class="mi" data-s="combo #23 one burrito, one chile relleno &amp; rice combinations"><div class="mi-h"><span class="mi-n">Combo #23</span><i></i><span class="mi-p"></span></div><p class="mi-d">One burrito, one chile relleno &amp; rice</p></li><li class="mi" data-s="combo #24 one chalupa, one burrito &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #24</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chalupa, one burrito &amp; beans</p></li><li class="mi" data-s="combo #25 one burrito, one enchilada &amp; one chalupa combinations"><div class="mi-h"><span class="mi-n">Combo #25</span><i></i><span class="mi-p"></span></div><p class="mi-d">One burrito, one enchilada &amp; one chalupa</p></li><li class="mi" data-s="combo #26 one burrito, one enchilada, rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #26</span><i></i><span class="mi-p"></span></div><p class="mi-d">One burrito, one enchilada, rice &amp; beans</p></li><li class="mi" data-s="combo #27 one chile relleno, one taco, rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #27</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chile relleno, one taco, rice &amp; beans</p></li><li class="mi" data-s="combo #28 one chalupa, one tamale &amp; one chile relleno combinations"><div class="mi-h"><span class="mi-n">Combo #28</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chalupa, one tamale &amp; one chile relleno</p></li><li class="mi" data-s="combo #29 one chalupa, one taco, rice &amp; beans combinations"><div class="mi-h"><span class="mi-n">Combo #29</span><i></i><span class="mi-p"></span></div><p class="mi-d">One chalupa, one taco, rice &amp; beans</p></li><li class="mi" data-s="combo #30 one tostaguac, one tamale &amp; one taco combinations"><div class="mi-h"><span class="mi-n">Combo #30</span><i></i><span class="mi-p"></span></div><p class="mi-d">One tostaguac, one tamale &amp; one taco</p></li></ul></section>
+<section class="cat" id="m-chicken"><header class="cat-h"><h3>Chicken</h3><span class="cat-n">10 items</span></header><p class="cat-note">All shredded chicken is cooked with tomatoes, onions &amp; bell peppers</p><ul class="mi-list"><li class="mi" data-s="tostada tapatia flat corn tortilla topped with chicken, lettuce, sour cream, guacamole, cheese &amp; tomato chicken"><div class="mi-h"><span class="mi-n">Tostada Tapatia</span><i></i><span class="mi-p">$5.25</span></div><p class="mi-d">Flat corn tortilla topped with chicken, lettuce, sour cream, guacamole, cheese &amp; tomato</p></li><li class="mi" data-s="a one chicken burrito, one chicken enchilada topped with lettuce, sour cream, cheese &amp; tomato chicken"><div class="mi-h"><span class="mi-n">A</span><i></i><span class="mi-p">$7.50</span></div><p class="mi-d">One chicken burrito, one chicken enchilada topped with lettuce, sour cream, cheese &amp; tomato</p></li><li class="mi" data-s="b one chicken enchilada &amp; one chicken quesadilla chicken"><div class="mi-h"><span class="mi-n">B</span><i></i><span class="mi-p">$6.75</span></div><p class="mi-d">One chicken enchilada &amp; one chicken quesadilla</p></li><li class="mi" data-s="c - nachos with chicken  chicken"><div class="mi-h"><span class="mi-n">C - Nachos with Chicken</span><i></i><span class="mi-p"></span></div><ul class="mi-o"><li><span>Full Order</span><b>$8.50</b></li><li><span>Add Rice</span><b>$9.50</b></li></ul></li><li class="mi" data-s="d deep fried chicken burrito topped with queso chicken"><div class="mi-h"><span class="mi-n">D</span><i></i><span class="mi-p">$6.99</span></div><p class="mi-d">Deep fried chicken burrito topped with queso</p></li><li class="mi" data-s="pollo fundido two grilled chicken breasts topped with melted cheese and tomato sauce, served with rice &amp; beans chicken"><div class="mi-h"><span class="mi-n">Pollo Fundido</span><i></i><span class="mi-p">$12.75</span></div><p class="mi-d">Two grilled chicken breasts topped with melted cheese and tomato sauce, served with rice &amp; beans</p></li><li class="mi" data-s="pollo al monterrey two grilled chicken breasts topped with shrimp, queso, pico de gallo &amp; avocado, served with rice, beans &amp; three flour tortillas chicken"><div class="mi-h"><span class="mi-n">Pollo Al Monterrey</span><i></i><span class="mi-p">$15.99</span></div><p class="mi-d">Two grilled chicken breasts topped with shrimp, queso, pico de gallo &amp; avocado, served with rice, beans &amp; three flour tortillas</p></li><li class="mi" data-s="pollo azado two grilled chicken breasts cooked with onions, and served with rice, lettuce, guacamole, sour cream &amp; pico de gallo chicken"><div class="mi-h"><span class="mi-n">Pollo Azado</span><i></i><span class="mi-p">$13.99</span></div><p class="mi-d">Two grilled chicken breasts cooked with onions, and served with rice, lettuce, guacamole, sour cream &amp; pico de gallo</p></li><li class="mi" data-s="pollo ranchero two marinated, grilled chicken breasts topped with queso, and served with rice, beans &amp; three flour tortillas chicken"><div class="mi-h"><span class="mi-n">Pollo Ranchero</span><i></i><span class="mi-p">$13.99</span></div><p class="mi-d">Two marinated, grilled chicken breasts topped with queso, and served with rice, beans &amp; three flour tortillas</p></li><li class="mi" data-s="mole poblano two grilled chicken breasts topped with mole sauce, served with rice, lettuce, onions, tomatoes &amp; three flour tortillas chicken"><div class="mi-h"><span class="mi-n">Mole Poblano</span><i></i><span class="mi-p">$13.25</span></div><p class="mi-d">Two grilled chicken breasts topped with mole sauce, served with rice, lettuce, onions, tomatoes &amp; three flour tortillas</p></li></ul></section>
+<section class="cat" id="m-seafood"><header class="cat-h"><h3>Seafood</h3><span class="cat-n">8 items</span></header><ul class="mi-list"><li class="mi" data-s="camaron al ajo shrimp cooked with garlic &amp; salt, served with mixed vegetables, rice &amp; cheese dip seafood"><div class="mi-h"><span class="mi-n">Camaron al Ajo</span><i></i><span class="mi-p">$16.99</span></div><p class="mi-d">Shrimp cooked with garlic &amp; salt, served with mixed vegetables, rice &amp; cheese dip</p></li><li class="mi" data-s="camaron a la diabla shrimp cooked with a spicy red sauce, served with mixed vegetables, rice &amp; cheese dip seafood"><div class="mi-h"><span class="mi-n">Camaron a La Diabla</span><i></i><span class="mi-p">$16.99</span></div><p class="mi-d">Shrimp cooked with a spicy red sauce, served with mixed vegetables, rice &amp; cheese dip</p></li><li class="mi" data-s="pescado a la mexicana tilapia filet cooked with garlic &amp; salt, served with a mexican salad, rice &amp; cheese dip seafood"><div class="mi-h"><span class="mi-n">Pescado a La Mexicana</span><i></i><span class="mi-p">$14.99</span></div><p class="mi-d">Tilapia filet cooked with garlic &amp; salt, served with a Mexican salad, rice &amp; cheese dip</p></li><li class="mi" data-s="zarandeado tilapia filet cooked with a spicy red sauce, served with vegetables, rice &amp; cheese dip seafood"><div class="mi-h"><span class="mi-n">Zarandeado</span><i></i><span class="mi-p">$14.99</span></div><p class="mi-d">Tilapia filet cooked with a spicy red sauce, served with vegetables, rice &amp; cheese dip</p></li><li class="mi" data-s="veracruz tilapia filet cooked with garlic &amp; salt, served with mexican salad, french fries, rice &amp; cheese dip seafood"><div class="mi-h"><span class="mi-n">Veracruz</span><i></i><span class="mi-p">$14.99</span></div><p class="mi-d">Tilapia filet cooked with garlic &amp; salt, served with Mexican salad, French fries, rice &amp; cheese dip</p></li><li class="mi" data-s="coctel de camaron shrimp cocktail with eighteen shrimp in a delicious broth with onions, tomatoes, avocado, cilantro, lime juice, ketchup &amp; hot sauce seafood"><div class="mi-h"><span class="mi-n">Coctel de Camaron</span><i></i><span class="mi-p">$16.99</span></div><p class="mi-d">Shrimp cocktail with eighteen shrimp in a delicious broth with onions, tomatoes, avocado, cilantro, lime juice, ketchup &amp; hot sauce</p></li><li class="mi" data-s="burrito camaron rolled flour tortilla stuffed with shrimp and cooked with onions &amp; tomatoes, topped with queso and served with mixed vegetables seafood"><div class="mi-h"><span class="mi-n">Burrito Camaron</span><i></i><span class="mi-p">$13.25</span></div><p class="mi-d">Rolled flour tortilla stuffed with shrimp and cooked with onions &amp; tomatoes, topped with queso and served with mixed vegetables</p></li><li class="mi" data-s="fish tacos three fish tacos served in flour tortillas and topped with charro beans &amp; special sauce seafood"><div class="mi-h"><span class="mi-n">Fish Tacos</span><i></i><span class="mi-p">$11.25</span></div><p class="mi-d">Three fish tacos served in flour tortillas and topped with charro beans &amp; special sauce</p></li></ul></section>
+<section class="cat" id="m-burritos"><header class="cat-h"><h3>Burritos</h3><span class="cat-n">5 items</span></header><ul class="mi-list"><li class="mi" data-s="cheesesteak burrito flour tortilla filled with beef strips, topped with queso, served with rice burritos"><div class="mi-h"><span class="mi-n">Cheesesteak Burrito</span><i></i><span class="mi-p">$8.99</span></div><p class="mi-d">Flour tortilla filled with beef strips, topped with queso, served with rice</p></li><li class="mi" data-s="nacho cheese burrito a beef burrito topped with queso &amp; red sauce burritos"><div class="mi-h"><span class="mi-n">Nacho Cheese Burrito</span><i></i><span class="mi-p">$7.99</span></div><p class="mi-d">A beef burrito topped with queso &amp; red sauce</p></li><li class="mi" data-s="burrito deluxe two burritos, one chicken &amp; beans and one beef &amp; beans, topped with lettuce, tomatoes, sour cream &amp; guacamole burritos"><div class="mi-h"><span class="mi-n">Burrito Deluxe</span><i></i><span class="mi-p">$7.99</span></div><p class="mi-d">Two burritos, one chicken &amp; beans and one beef &amp; beans, topped with lettuce, tomatoes, sour cream &amp; guacamole</p></li><li class="mi" data-s="monterrey burrito special two burritos filled with beef tips, topped with lettuce, tomatoes, shredded cheese &amp; served with rice burritos"><div class="mi-h"><span class="mi-n">Monterrey Burrito Special</span><i></i><span class="mi-p">$7.99</span></div><p class="mi-d">Two burritos filled with beef tips, topped with lettuce, tomatoes, shredded cheese &amp; served with rice</p></li><li class="mi" data-s="burrito monterrey burrito filled with pork and topped with queso &amp; green salsa, served with rice &amp; beans burritos"><div class="mi-h"><span class="mi-n">Burrito Monterrey</span><i></i><span class="mi-p">$9.99</span></div><p class="mi-d">Burrito filled with pork and topped with queso &amp; green salsa, served with rice &amp; beans</p></li></ul></section>
+<section class="cat" id="m-vegetarian" data-veg><header class="cat-h"><h3>Vegetarian</h3><span class="cat-n">6 items</span></header><ul class="mi-list"><li class="mi" data-s="vegetarian fajitas onions, bell peppers, tomatoes, mushrooms, broccoli, carrots and cauliflower. served with rice, beans, guacamole salad and three flour tortillas vegetarian"><div class="mi-h"><span class="mi-n">Vegetarian Fajitas</span><i></i><span class="mi-p">$9.75</span></div><p class="mi-d">Onions, bell peppers, tomatoes, mushrooms, broccoli, carrots and cauliflower. Served with rice, beans, guacamole salad and three flour tortillas</p></li><li class="mi" data-s="mushroom quesadilla grilled flour tortilla stuffed with cheese &amp; mushrooms cooked with onions &amp; tomatoes. served with your choice of rice or beans vegetarian"><div class="mi-h"><span class="mi-n">Mushroom Quesadilla</span><i></i><span class="mi-p">$7.25</span></div><p class="mi-d">Grilled flour tortilla stuffed with cheese &amp; mushrooms cooked with onions &amp; tomatoes. Served with your choice of rice or beans</p></li><li class="mi" data-s="#1 one bean burrito, one cheese enchilada &amp; rice vegetarian"><div class="mi-h"><span class="mi-n">#1</span><i></i><span class="mi-p">$7.25</span></div><p class="mi-d">One bean burrito, one cheese enchilada &amp; rice</p></li><li class="mi" data-s="#2 one chalupa, one bean burrito &amp; one quesadilla vegetarian"><div class="mi-h"><span class="mi-n">#2</span><i></i><span class="mi-p">$7.25</span></div><p class="mi-d">One chalupa, one bean burrito &amp; one quesadilla</p></li><li class="mi" data-s="#3 one bean burrito topped with queso &amp; red sauce &amp; one chalupa vegetarian"><div class="mi-h"><span class="mi-n">#3</span><i></i><span class="mi-p">$7.25</span></div><p class="mi-d">One bean burrito topped with queso &amp; red sauce &amp; one chalupa</p></li><li class="mi" data-s="spinach or mushroom quesadilla  vegetarian"><div class="mi-h"><span class="mi-n">Spinach or Mushroom Quesadilla</span><i></i><span class="mi-p"></span></div><ul class="mi-o"><li><span></span><b>1 for $4.75 · 2 for $9.00</b></li></ul></li></ul></section>
+<section class="cat" id="m-salads"><header class="cat-h"><h3>Salads</h3><span class="cat-n">6 items</span></header><ul class="mi-list"><li class="mi" data-s="tossed salad  salads"><div class="mi-h"><span class="mi-n">Tossed Salad</span><i></i><span class="mi-p">$4.25</span></div></li><li class="mi" data-s="guacamole salad  salads"><div class="mi-h"><span class="mi-n">Guacamole Salad</span><i></i><span class="mi-p">$4.25</span></div></li><li class="mi" data-s="taco salad crispy flour tortilla filled with beef or chicken &amp; beans, topped with lettuce, tomatoes, cheese, sour cream &amp; guacamole salads"><div class="mi-h"><span class="mi-n">Taco Salad</span><i></i><span class="mi-p">$8.75</span></div><p class="mi-d">Crispy flour tortilla filled with beef or chicken &amp; beans, topped with lettuce, tomatoes, cheese, sour cream &amp; guacamole</p></li><li class="mi" data-s="monterrey chicken salad served with lettuce, tomatoes, onions, bell peppers, croutons, shredded cheese &amp; grilled chicken strips salads"><div class="mi-h"><span class="mi-n">Monterrey Chicken Salad</span><i></i><span class="mi-p">$11.99</span></div><p class="mi-d">Served with lettuce, tomatoes, onions, bell peppers, croutons, shredded cheese &amp; grilled chicken strips</p></li><li class="mi" data-s="shrimp salad served with lettuce, tomatoes, onions, bell peppers, croutons, shredded cheese &amp; grilled shrimp salads"><div class="mi-h"><span class="mi-n">Shrimp Salad</span><i></i><span class="mi-p">$13.25</span></div><p class="mi-d">Served with lettuce, tomatoes, onions, bell peppers, croutons, shredded cheese &amp; grilled shrimp</p></li><li class="mi" data-s="shrimp taco salad crispy flour tortilla filled with shrimp and beans, topped with lettuce, tomatoes, cheese, sour cream and guacamole. salads"><div class="mi-h"><span class="mi-n">Shrimp Taco Salad</span><i></i><span class="mi-p">$13.25</span></div><p class="mi-d">Crispy flour tortilla filled with shrimp and beans, topped with lettuce, tomatoes, cheese, sour cream and guacamole.</p></li></ul></section>
+<section class="cat" id="m-soups"><header class="cat-h"><h3>Homemade Soups</h3><span class="cat-n">3 items</span></header><ul class="mi-list"><li class="mi" data-s="tortilla soup grilled chicken, rice, pico de gallo, chihuahua cheese &amp; tortilla strips homemade soups"><div class="mi-h"><span class="mi-n">Tortilla Soup</span><i></i><span class="mi-p"></span></div><p class="mi-d">Grilled chicken, rice, pico de gallo, chihuahua cheese &amp; tortilla strips</p><ul class="mi-o"><li><span>Large</span><b>$11.50</b></li><li><span>Small</span><b>$6.99</b></li></ul></li><li class="mi" data-s="chicken soup chicken broth, shredded chicken, rice, pico de gallo, avocado &amp; panela cheese homemade soups"><div class="mi-h"><span class="mi-n">Chicken Soup</span><i></i><span class="mi-p"></span></div><p class="mi-d">Chicken broth, shredded chicken, rice, pico de gallo, avocado &amp; panela cheese</p><ul class="mi-o"><li><span>Large</span><b>$9.99</b></li><li><span>Small</span><b>$5.99</b></li></ul></li><li class="mi" data-s="frijoles charros soup whole beans, bacon, ham &amp; pico de gallo homemade soups"><div class="mi-h"><span class="mi-n">Frijoles Charros Soup</span><i></i><span class="mi-p"></span></div><p class="mi-d">Whole beans, bacon, ham &amp; pico de gallo</p><ul class="mi-o"><li><span>Small only</span><b>$5.25</b></li></ul></li></ul></section>
+<section class="cat" id="m-kids"><header class="cat-h"><h3>Kids</h3><span class="cat-n">15 items</span></header><p class="cat-note">For Children 10 years of age and under only. Drink included.</p><ul class="mi-list"><li class="mi" data-s="kids #1 taco, rice &amp; beans kids"><div class="mi-h"><span class="mi-n">Kids #1</span><i></i><span class="mi-p">$4.75</span></div><p class="mi-d">Taco, rice &amp; beans</p></li><li class="mi" data-s="kids #2 one enchilada, rice &amp; beans kids"><div class="mi-h"><span class="mi-n">Kids #2</span><i></i><span class="mi-p">$4.99</span></div><p class="mi-d">One enchilada, rice &amp; beans</p></li><li class="mi" data-s="kids #3 one enchilada &amp; one taco kids"><div class="mi-h"><span class="mi-n">Kids #3</span><i></i><span class="mi-p">$4.99</span></div><p class="mi-d">One enchilada &amp; one taco</p></li><li class="mi" data-s="kids #4 one burrito &amp; rice kids"><div class="mi-h"><span class="mi-n">Kids #4</span><i></i><span class="mi-p">$5.25</span></div><p class="mi-d">One burrito &amp; rice</p></li><li class="mi" data-s="kids #5 one burrito &amp; one taco kids"><div class="mi-h"><span class="mi-n">Kids #5</span><i></i><span class="mi-p">$5.25</span></div><p class="mi-d">One burrito &amp; one taco</p></li><li class="mi" data-s="kids #6 queso burger, 3 oz. beef patty with cheese and served with french fries kids"><div class="mi-h"><span class="mi-n">Kids #6</span><i></i><span class="mi-p">$5.25</span></div><p class="mi-d">Queso burger, 3 oz. beef patty with cheese and served with French fries</p></li><li class="mi" data-s="kids #7 chicken nuggets and french fries kids"><div class="mi-h"><span class="mi-n">Kids #7</span><i></i><span class="mi-p">$5.25</span></div><p class="mi-d">Chicken nuggets and French fries</p></li><li class="mi" data-s="kids #8 cheese pizza kids"><div class="mi-h"><span class="mi-n">Kids #8</span><i></i><span class="mi-p">$4.50</span></div><p class="mi-d">Cheese Pizza</p></li><li class="mi" data-s="kids #9 pepperoni pizza kids"><div class="mi-h"><span class="mi-n">Kids #9</span><i></i><span class="mi-p">$4.99</span></div><p class="mi-d">Pepperoni Pizza</p></li><li class="mi" data-s="kids #10 hot dog &amp; french fries kids"><div class="mi-h"><span class="mi-n">Kids #10</span><i></i><span class="mi-p">$4.25</span></div><p class="mi-d">Hot dog &amp; French fries</p></li><li class="mi" data-s="kids #11 one cheese quesadilla &amp; rice kids"><div class="mi-h"><span class="mi-n">Kids #11</span><i></i><span class="mi-p">$4.25</span></div><p class="mi-d">One cheese quesadilla &amp; rice</p></li><li class="mi" data-s="kids #12 corn dog &amp; french fries kids"><div class="mi-h"><span class="mi-n">Kids #12</span><i></i><span class="mi-p">$4.25</span></div><p class="mi-d">Corn dog &amp; French fries</p></li><li class="mi" data-s="kids #13 two tacos kids"><div class="mi-h"><span class="mi-n">Kids #13</span><i></i><span class="mi-p">$4.50</span></div><p class="mi-d">Two tacos</p></li><li class="mi" data-s="kids #14 one cheese quesadilla &amp; one taco kids"><div class="mi-h"><span class="mi-n">Kids #14</span><i></i><span class="mi-p">$4.99</span></div><p class="mi-d">One cheese quesadilla &amp; one taco</p></li><li class="mi" data-s="kids #15 two cheese quesadillas kids"><div class="mi-h"><span class="mi-n">Kids #15</span><i></i><span class="mi-p">$4.75</span></div><p class="mi-d">Two cheese quesadillas</p></li></ul></section>
+<section class="cat" id="m-alacarte"><header class="cat-h"><h3>À la Carte</h3><span class="cat-n">11 items</span></header><ul class="mi-list"><li class="mi" data-s="taco beef, chicken or bean à la carte"><div class="mi-h"><span class="mi-n">Taco</span><i></i><span class="mi-p"></span></div><p class="mi-d">Beef, chicken or bean</p><ul class="mi-o"><li><span></span><b>1 for $2.00 · 3 for $5.25</b></li></ul></li><li class="mi" data-s="soft taco beef, chicken or bean à la carte"><div class="mi-h"><span class="mi-n">Soft Taco</span><i></i><span class="mi-p"></span></div><p class="mi-d">Beef, chicken or bean</p><ul class="mi-o"><li><span></span><b>1 for $2.25 · 3 for $6.25</b></li></ul></li><li class="mi" data-s="tostadas  à la carte"><div class="mi-h"><span class="mi-n">Tostadas</span><i></i><span class="mi-p"></span></div><ul class="mi-o"><li><span>Steak</span><b>$3.75</b></li><li><span>Beef, beef &amp; cheese or chicken</span><b>1 for $3.25 · 2 for $6.50</b></li><li><span>Beef &amp; beans or chicken &amp; beans</span><b>1 for $3.25 · 2 for $6.50</b></li></ul></li><li class="mi" data-s="burritos beef, bean, chicken or cheese à la carte"><div class="mi-h"><span class="mi-n">Burritos</span><i></i><span class="mi-p"></span></div><p class="mi-d">Beef, bean, chicken or cheese</p><ul class="mi-o"><li><span></span><b>1 for $3.75 · 2 for $6.75</b></li></ul></li><li class="mi" data-s="burrito deluxe  à la carte"><div class="mi-h"><span class="mi-n">Burrito Deluxe</span><i></i><span class="mi-p">$5.25</span></div></li><li class="mi" data-s="enchiladas beef, chicken or cheese à la carte"><div class="mi-h"><span class="mi-n">Enchiladas</span><i></i><span class="mi-p"></span></div><p class="mi-d">Beef, chicken or cheese</p><ul class="mi-o"><li><span></span><b>1 for $2.50 · 3 for $6.50</b></li></ul></li><li class="mi" data-s="quesadillas  à la carte"><div class="mi-h"><span class="mi-n">Quesadillas</span><i></i><span class="mi-p"></span></div><ul class="mi-o"><li><span>Chicken or beef</span><b>1 for $3.75 · 2 for $6.50</b></li><li><span>Cheese</span><b>1 for $3.00 · 2 for $5.25</b></li><li><span>Beef tips</span><b>1 for $4.50 · 2 for $8.25</b></li><li><span>Shrimp</span><b>1 for $5.75 · 2 for $9.75</b></li><li><span>Grilled steak or chicken</span><b>1 for $4.75 · 2 for $9.00</b></li></ul></li><li class="mi" data-s="chalupa  à la carte"><div class="mi-h"><span class="mi-n">Chalupa</span><i></i><span class="mi-p"></span></div><ul class="mi-o"><li><span></span><b>1 for $3.25 · 2 for $6.25</b></li></ul></li><li class="mi" data-s="chile relleno  à la carte"><div class="mi-h"><span class="mi-n">Chile Relleno</span><i></i><span class="mi-p"></span></div><ul class="mi-o"><li><span></span><b>1 for $3.25 · 2 for $8.50</b></li></ul></li><li class="mi" data-s="tostaguac chicken &amp; bean or beef &amp; bean à la carte"><div class="mi-h"><span class="mi-n">Tostaguac</span><i></i><span class="mi-p"></span></div><p class="mi-d">Chicken &amp; bean or beef &amp; bean</p><ul class="mi-o"><li><span></span><b>1 for $3.95 · 2 for $7.25</b></li></ul></li><li class="mi" data-s="tamales  à la carte"><div class="mi-h"><span class="mi-n">Tamales</span><i></i><span class="mi-p"></span></div><ul class="mi-o"><li><span></span><b>1 for $2.25 · 3 for $6.50</b></li></ul></li></ul></section>
+<section class="cat" id="m-sides"><header class="cat-h"><h3>Sides</h3><span class="cat-n">11 items</span></header><ul class="mi-list"><li class="mi" data-s="beans  sides"><div class="mi-h"><span class="mi-n">Beans</span><i></i><span class="mi-p">$2.25</span></div></li><li class="mi" data-s="rice  sides"><div class="mi-h"><span class="mi-n">Rice</span><i></i><span class="mi-p">$2.25</span></div></li><li class="mi" data-s="avocado(1)  sides"><div class="mi-h"><span class="mi-n">Avocado(1)</span><i></i><span class="mi-p">$2.50</span></div></li><li class="mi" data-s="sour cream  sides"><div class="mi-h"><span class="mi-n">Sour Cream</span><i></i><span class="mi-p">$0.75</span></div></li><li class="mi" data-s="lettuce  sides"><div class="mi-h"><span class="mi-n">Lettuce</span><i></i><span class="mi-p">$1.00</span></div></li><li class="mi" data-s="jalapeños  sides"><div class="mi-h"><span class="mi-n">Jalapeños</span><i></i><span class="mi-p">$1.00</span></div></li><li class="mi" data-s="shredded cheese  sides"><div class="mi-h"><span class="mi-n">Shredded Cheese</span><i></i><span class="mi-p">$2.00</span></div></li><li class="mi" data-s="onions  sides"><div class="mi-h"><span class="mi-n">Onions</span><i></i><span class="mi-p">$1.00</span></div></li><li class="mi" data-s="pico de gallo  sides"><div class="mi-h"><span class="mi-n">Pico de Gallo</span><i></i><span class="mi-p">$2.50</span></div></li><li class="mi" data-s="corn or flour tortilla(1)  sides"><div class="mi-h"><span class="mi-n">Corn or Flour Tortilla(1)</span><i></i><span class="mi-p">$0.25</span></div></li><li class="mi" data-s="cilantro  sides"><div class="mi-h"><span class="mi-n">Cilantro</span><i></i><span class="mi-p">$1.00</span></div></li></ul></section>
+<section class="cat" id="m-desserts"><header class="cat-h"><h3>Desserts</h3><span class="cat-n">6 items</span></header><ul class="mi-list"><li class="mi" data-s="sopapillas with ice cream fried flour tortilla with honey &amp; topped with cinnamon desserts"><div class="mi-h"><span class="mi-n">Sopapillas with Ice Cream</span><i></i><span class="mi-p">$3.99</span></div><p class="mi-d">Fried flour tortilla with honey &amp; topped with cinnamon</p></li><li class="mi" data-s="flan mexican custard desserts"><div class="mi-h"><span class="mi-n">Flan</span><i></i><span class="mi-p">$3.99</span></div><p class="mi-d">Mexican Custard</p></li><li class="mi" data-s="ice cream sundae  desserts"><div class="mi-h"><span class="mi-n">Ice Cream Sundae</span><i></i><span class="mi-p">$3.25</span></div></li><li class="mi" data-s="fried ice cream  desserts"><div class="mi-h"><span class="mi-n">Fried Ice Cream</span><i></i><span class="mi-p">$4.99</span></div></li><li class="mi" data-s="churros  desserts"><div class="mi-h"><span class="mi-n">Churros</span><i></i><span class="mi-p">$5.25</span></div></li><li class="mi" data-s="cheesecake burrito  desserts"><div class="mi-h"><span class="mi-n">Cheesecake Burrito</span><i></i><span class="mi-p">$5.25</span></div></li></ul></section>
+    </div>
+    <p class="noresult" id="noresult">Nothing matches that. Try “fajitas” or “enchilada”, or give us a call at (803) 786-7369.</p>
+    <div class="menu-foot"><span>Prices are subject to change. Extra tortillas $0.25 each.</span><a class="btn btn-red" href="tel:+18037867369">Call in a carryout order</a></div>
+  </div>
+</section>
+
+<section class="blk" id="photos">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="l">
+        <span class="eyebrow">Come on in</span>
+        <h2>Room for the whole family</h2>
+        <p>Booths, big tables and a full bar at 327 Killian Road.</p>
+      </div>
+    </div>
+    <div class="gal">
+      <figure><img src="img/dining-room.jpg" alt="The long dining room at Monterrey’s with booths along the wall" loading="lazy"><figcaption>The dining room</figcaption></figure>
+      <figure><img src="img/dining-decor.jpg" alt="Tables and booths under festive decorations" loading="lazy"><figcaption>Booths &amp; tables</figcaption></figure>
+      <figure><img src="img/bar-booths.jpg" alt="The bar and booths under a chandelier" loading="lazy" style="object-position:center 30%"><figcaption>The bar</figcaption></figure>
+      <figure style="grid-column:span 2"><img src="img/storefront.jpg" alt="The front door of Monterrey’s at 327 Killian Rd, Suite A-10" loading="lazy" style="object-position:center 45%"><figcaption>327 Killian Rd, Suite A-10</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="blk visit" id="visit">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="l">
+        <span class="eyebrow">Hours &amp; directions</span>
+        <h2>Come see us on Killian Road</h2>
+      </div>
+    </div>
+    <div class="visit-grid">
+      <div class="vcard">
+        <h3>Opening hours</h3>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Monday</td><td>11am – 9pm</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>11am – 9pm</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>11am – 9pm</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>11am – 9pm</td></tr>
+          <tr data-d="5"><td>Friday</td><td>11am – 10pm</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>11:30am – 9pm</td></tr>
+          <tr data-d="0" class="off"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <p style="margin:16px 0 0;color:#CDBFAE;font-size:14.5px">Lunch specials Monday–Saturday until 3pm.</p>
+      </div>
+      <div class="vcard">
+        <h3>Find us</h3>
+        <div class="vrow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>327 Killian Rd, Suite A-10</b><span>Columbia, SC 29203</span></div></div>
+        <div class="vrow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><b>Call ahead for carryout</b><a href="tel:+18037867369">(803) 786-7369</a></div></div>
+        <div class="vrow"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><b>Email</b><a href="mailto:monterreysonkillianrd@gmail.com">monterreysonkillianrd@gmail.com</a></div></div>
+        <div class="vbtns">
+          <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Monterrey%E2%80%99s+Mexican+Restaurant+327+Killian+Rd+Columbia+SC+29203" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-light" href="tel:+18037867369">Call now</a>
+        </div>
+        <div class="storefront"><img src="img/storefront.jpg" alt="Monterrey’s storefront" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="order" id="order">
+      <div class="ord"><b>Dine in</b><p>Booths, big tables and a full bar. Lunch specials until 3pm, Monday to Saturday.</p><a href="#hours">See today’s hours →</a></div>
+      <div class="ord"><b>Carry out</b><p>Call your order in and pick it up on your way. Takeout lunch plates are $0.25 extra.</p><a href="tel:+18037867369">(803) 786-7369 →</a></div>
+      <div class="ord"><b>Delivery</b><p>Get Monterrey’s brought to your door through DoorDash.</p><a href="https://www.doordash.com/" target="_blank" rel="noopener">Order on DoorDash →</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="w">Monterrey’s</span><span class="s">MEXICAN RESTAURANT</span></a>
+    <span>327 Killian Rd, Suite A-10, Columbia, SC 29203 · (803) 786-7369</span>
+    <span>© <span id="yr">2026</span> Monterrey’s Mexican Restaurant</span>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:+18037867369"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call to order</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Monterrey%E2%80%99s+Mexican+Restaurant+327+Killian+Rd+Columbia+SC+29203" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+</nav>
+
+<script>
+(function(){
+  // Hours in Columbia, SC (Eastern time). [open, close] in decimal hours; null = closed.
+  var H={0:null,1:[11,21],2:[11,21],3:[11,21],4:[11,21],5:[11,22],6:[11.5,21]};
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function fmt(h){var hr=Math.floor(h),m=Math.round((h-hr)*60),ap=hr>=12?'pm':'am';hr=hr%12||12;return hr+(m?':'+(m<10?'0':'')+m:'')+ap}
+  function now(){
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});
+    var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);
+    return {d:d,t:(parseInt(o.hour,10)%24)+parseInt(o.minute,10)/60};
+  }
+  function update(){
+    var n=now(),h=H[n.d],st=document.getElementById('status'),tx=document.getElementById('status-t');
+    var open=h&&n.t>=h[0]&&n.t<h[1];
+    st.className='status '+(open?'open':'closed');
+    if(open){tx.textContent='Open now · until '+fmt(h[1])}
+    else if(h&&n.t<h[0]){tx.textContent='Closed · opens today at '+fmt(h[0])}
+    else{var k=1;while(!H[(n.d+k)%7])k++;var nd=(n.d+k)%7;tx.textContent='Closed · opens '+(k===1?'tomorrow':DAYS[nd])+' at '+fmt(H[nd][0])}
+    var th=document.getElementById('today-h'),ts=document.getElementById('today-s');
+    if(h){th.textContent='Today ('+DAYS[n.d]+'): '+fmt(h[0])+' – '+fmt(h[1]);}
+    else{th.textContent='Closed today (Sunday)';}
+    ts.textContent=open?'We’re open right now. Come on in or call ahead.':'Dine in or carry out · (803) 786-7369';
+    var rows=document.querySelectorAll('#hours tr');rows.forEach(function(r){r.classList.toggle('now',+r.dataset.d===n.d)});
+    var lunch=n.d>=1&&n.d<=6&&n.t>=(h?h[0]:11)&&n.t<15;
+    document.getElementById('lunch-card').classList.toggle('on',lunch);
+    document.getElementById('lunch-live').textContent=lunch?'Lunch is on now, until 3pm':'Served Mon–Sat, 11am–3pm';
+  }
+  update();setInterval(update,60000);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Menu search
+  var cols=document.getElementById('menu-cols'),q=document.getElementById('q'),cats=[].slice.call(document.querySelectorAll('.cat')),none=document.getElementById('noresult');
+  var orig=new Map();
+  cats.forEach(function(c){c.querySelectorAll('.mi-n,.mi-d').forEach(function(el){orig.set(el,el.innerHTML)})});
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase(),any=false,re=v?new RegExp('('+esc(v)+')','ig'):null;
+    orig.forEach(function(h,el){el.innerHTML=re?h.replace(re,'<mark>$1</mark>'):h});
+    cats.forEach(function(c){
+      var shown=0;
+      c.querySelectorAll('.mi').forEach(function(mi){var ok=!v||mi.dataset.s.indexOf(v)>-1;mi.classList.toggle('hide',!ok);if(ok)shown++});
+      c.querySelectorAll('.mi-sub').forEach(function(s){s.classList.toggle('hide',!!v)});
+      c.classList.toggle('hide',shown===0);if(shown)any=true;
+    });
+    none.style.display=any?'none':'block';
+    cols.classList.toggle('searching',!!v);
+    document.querySelectorAll('#chips a').forEach(function(c){c.classList.toggle('dim',!!v)});
+  });
+
+  // Chips work as tabs: one section at a time
+  var chips=[].slice.call(document.querySelectorAll('#chips a'));
+  function show(id,scroll){
+    cats.forEach(function(c){c.classList.toggle('active',c.id==='m-'+id)});
+    chips.forEach(function(a){var on=a.dataset.c===id;a.classList.toggle('on',on);if(on)a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.offsetLeft-16,behavior:'smooth'})});
+    if(scroll){var y=document.getElementById('menu-cols').getBoundingClientRect().top+window.scrollY-(window.innerWidth<760?200:150);if(window.scrollY>y+40||window.scrollY<y-400)window.scrollTo({top:y,behavior:'smooth'})}
+  }
+  chips.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(q.value){q.value='';q.dispatchEvent(new Event('input'))}show(a.dataset.c,true)})});
+  document.querySelectorAll('a[href^="#m-"]').forEach(function(a){if(a.closest('#chips'))return;a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('href').slice(3),false);document.getElementById('menu').scrollIntoView({behavior:'smooth'})})});
+  show('lunch',false);
+})();
+</script>
+</body>
+</html>
